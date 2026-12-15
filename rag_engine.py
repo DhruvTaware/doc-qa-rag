@@ -1,12 +1,15 @@
 import os
 import time
+import streamlit as st
 from dotenv import load_dotenv
 from groq import Groq
 from vector_store import search_deep_context
 
 load_dotenv()
 
-groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+# Reads from local .env first, falling back to Streamlit Cloud Secrets
+api_key = os.getenv("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY")
+groq_client = Groq(api_key=api_key)
 LLM_MODEL = "openai/gpt-oss-120b"
 MAX_DISTANCE_THRESHOLD = 0.88
 
